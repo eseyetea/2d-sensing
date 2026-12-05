@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mask_design"
+version = "0.1.0"
+description = "Mask layout and circuit modeling for superconducting resonators."
+requires-python = ">=3.11"
+dependencies = [
+    "phidl",        
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pandas",
+    "sympy",        
+    "lmfit",       
+]

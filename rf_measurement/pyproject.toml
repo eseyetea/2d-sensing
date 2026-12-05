@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rf_measurement"
+version = "0.1.0"
+description = "Instrument control, sweeps, plotting and analysis for RF measurements of 2D samples in a BlueFors fridge."
+requires-python = ">=3.11"
+dependencies = [
+    "qcodes",
+    "qcodes_contrib_drivers",   # SignalCore SC5521A driver
+    "pyvisa",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pandas",
+    "xarray",
+    "lmfit",                    
+    "blueftc",                  
+]

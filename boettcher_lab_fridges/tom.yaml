@@ -1,0 +1,12 @@
+# Fridge control for Tom.
+fridge_control = {
+  'api_key' = '7768e503-165b-407c-b54d-a4dac3cc4088',
+  'ip_address' = '10.8.180.145',
+  'port_number' = 49098,
+  'mxc_id' = 6,
+  'mxc_heater_id' = 4
+}
+rack_instruments = {
+  anritsu,
+  
+}
