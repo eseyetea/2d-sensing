@@ -1,12 +1,60 @@
-# Fridge control for Tom.
-fridge_control = {
-  'api_key' = '7768e503-165b-407c-b54d-a4dac3cc4088',
-  'ip_address' = '10.8.180.145',
-  'port_number' = 49098,
-  'mxc_id' = 6,
-  'mxc_heater_id' = 4
-}
-rack_instruments = {
-  anritsu,
-  
-}
+instruments:
+
+  tom:
+    type: rf_measurement.instruments.bluefors.BlueForsFridge
+    init:
+      ip: "10.8.180.145"
+      port: 49098
+      key: "7768e503-165b-407c-b54d-a4dac3cc4088"
+      mixing_chamber_channel_id: 6
+      mixing_chamber_heater_id: 4
+
+  # Keithley 2400 SMU, used as the gate voltage source.
+  # Current compliance is set in code, not here (the notebook replaces the
+  # driver's compliancei parameter).
+  smu:
+    type: qcodes.instrument_drivers.Keithley.Keithley2400
+    address: "GPIB1::24::INSTR"
+    enable_forced_reconnect: true
+    parameters:
+      mode:
+        initial_value: VOLT
+      sense:
+        initial_value: CURR
+      rangev:
+        initial_value: 20     # V
+      nplci:
+        initial_value: 1
+      volt:
+        limits: [-7, 7]       # V, set per sample
+        step: 0.001           # V
+        inter_delay: 0.01     # s
+      compliancei: 
+        initial_value: 1e-9 
+
+
+  # Keysight P9374A VNA.
+  vna:
+    type: qcodes.instrument_drivers.Keysight.KeysightP9374A
+    address: "TCPIP0::boettcher-lab-0::hislip_PXI10_CHASSIS1_SLOT1_INDEX0::INSTR"
+    enable_forced_reconnect: true
+    parameters:
+      power:
+        limits: [-40, 10]     # dBm
+        initial_value: -10    # dBm
+      auto_sweep:
+        initial_value: false
+      if_bandwidth:
+        initial_value: 1000   # Hz
+      averages:
+        initial_value: 5
+
+  # SignalCore SC5521A signal generator (pump tone). Connects over USB, so no address.
+  pump:
+    type: qcodes_contrib_drivers.drivers.SignalCore.SignalCore.SC5521A
+    enable_forced_reconnect: true
+
+  # Anritsu: TODO add type (driver class) and address once the model is known.
+  # anritsu:
+  #   type:
+  #   address:
