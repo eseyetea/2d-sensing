@@ -1,0 +1,7 @@
+phidl
+numpy
+scipy
+matplotlib
+pandas
+sympy
+lmfit

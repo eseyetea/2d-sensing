@@ -1,0 +1,10 @@
+qcodes
+qcodes_contrib_drivers
+pyvisa
+numpy
+scipy
+matplotlib
+pandas
+xarray
+lmfit
+blueftc

@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: rf_measurement
+Version: 0.1.0
+Summary: Instrument control, sweeps, plotting and analysis for RF measurements of 2D samples in a BlueFors fridge.
+Requires-Python: >=3.11
+Requires-Dist: qcodes
+Requires-Dist: qcodes_contrib_drivers
+Requires-Dist: pyvisa
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: matplotlib
+Requires-Dist: pandas
+Requires-Dist: xarray
+Requires-Dist: lmfit
+Requires-Dist: blueftc

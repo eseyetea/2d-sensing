@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: mask_design
+Version: 0.1.0
+Summary: Mask layout and circuit modeling for superconducting resonators.
+Requires-Python: >=3.11
+Requires-Dist: phidl
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: matplotlib
+Requires-Dist: pandas
+Requires-Dist: sympy
+Requires-Dist: lmfit

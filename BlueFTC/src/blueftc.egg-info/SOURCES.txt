@@ -1,0 +1,10 @@
+LICENSE.txt
+README.md
+pyproject.toml
+src/blueftc/BlueforsController.py
+src/blueftc/__init__.py
+src/blueftc.egg-info/PKG-INFO
+src/blueftc.egg-info/SOURCES.txt
+src/blueftc.egg-info/dependency_links.txt
+src/blueftc.egg-info/requires.txt
+src/blueftc.egg-info/top_level.txt
